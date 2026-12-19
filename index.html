@@ -92,8 +92,6 @@
   <div class="field" id="f_ktp"><span class="l req">Foto KTP</span>
     <div class="file"><label class="btn" for="ktp">Upload</label><input type="file" id="ktp" accept="image/*"><img alt="Pratinjau KTP"><span class="name">Belum ada file</span></div>
     <div class="err">Upload foto KTP yang valid.</div></div>
-  <div class="field"><span class="l">Selfie dengan KTP</span>
-    <div class="file"><label class="btn" for="selfie">Upload</label><input type="file" id="selfie" accept="image/*"><img alt="Pratinjau selfie"><span class="name">Opsional, bila diminta admin</span></div></div>
 
   <h2>Item</h2>
   <div class="field"><span class="l">Item</span><div>Peggy Hartanto Axil Bag</div></div>
@@ -231,7 +229,7 @@ function age(dob) {
 const norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
 
 /* image compression */
-const images = { ktp: null, selfie: null };
+const images = { ktp: null };
 function compress(file, max = 1600) {
   return new Promise((resolve, reject) => {
     const img = new Image(), url = URL.createObjectURL(file);
@@ -247,7 +245,7 @@ function compress(file, max = 1600) {
     img.src = url;
   });
 }
-['ktp', 'selfie'].forEach(id => {
+['ktp'].forEach(id => {
   const input = document.getElementById(id), box = input.closest('.file');
   input.addEventListener('change', async () => {
     const f = input.files[0]; if (!f) return;
@@ -339,7 +337,7 @@ form.addEventListener('submit', async e => {
     delivery: del.value, cod_location: del.value === 'COD' && cod ? cod.value : '',
     delivery_address: del.value === 'COD' ? '' : (val('delivery_address') || val('address')),
     bank_holder: val('bank_holder'), bank_name: val('bank_name'), bank_number: val('bank_number').replace(/[\s-]/g, ''),
-    agreements: 'All 8 agreed', ktp: images.ktp, selfie: images.selfie, signature: sigData(),
+    agreements: 'All 8 agreed', ktp: images.ktp, signature: sigData(),
     user_agent: navigator.userAgent
   };
   try {
